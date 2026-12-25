@@ -3,8 +3,8 @@
 setup:
 	python -m venv .venv
 	python -m pip install --upgrade pip
-	python -m pip install -r requirements.txt
-	cd frontend && npm install
+	python -m pip install -r requirements-dev.txt
+	cd frontend && npm ci
 
 test:
 	python -m pytest backend/tests -q
@@ -20,5 +20,5 @@ build:
 	docker compose build
 
 audit:
-	python -m pip_audit -r requirements.txt
+	python -m pip_audit -r requirements-dev.txt
 	cd frontend && npm audit --audit-level=high

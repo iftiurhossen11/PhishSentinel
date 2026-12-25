@@ -58,7 +58,7 @@ class DialogueEngine:
             "high_risk": next_state["high_risk"],
             "step": step,
             "total_steps": dialogue["total_steps"],
-            "terminal": next_state.get("terminal", False),
+            "terminal": state.get("terminal", False),
         }
 
     def _scenario(self, scenario_id):

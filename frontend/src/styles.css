@@ -10,6 +10,8 @@ body { margin: 0; min-width: 320px; }
 button, select, textarea { font: inherit; }
 button { cursor: pointer; }
 svg { width: 20px; height: 20px; }
+:focus-visible { outline: 2px solid #2c7dab; outline-offset: 2px; }
+button:disabled { cursor: not-allowed; }
 
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 238px 1fr; }
 .sidebar {
@@ -120,6 +122,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 26px 34px 44px; }
 .warning-signs { margin: 6px 3px 0; color: #a2691e; font-size: 0.68rem; }
 .response-form { border-top: 1px solid #edf0f4; background: white; }
 .response-form textarea { width: 100%; min-height: 76px; resize: none; padding: 13px 15px; border: 0; outline: none; color: #27374d; }
+.response-form textarea:focus-visible { outline: 2px solid #2c7dab; outline-offset: -2px; }
 .response-form textarea::placeholder { color: #9aa5b3; }
 .response-footer { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 10px 15px; }
 .response-footer > span { color: #9aa5b3; font-size: 0.68rem; }

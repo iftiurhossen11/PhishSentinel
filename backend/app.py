@@ -37,20 +37,28 @@ db_path = os.getenv("PHISH_DB_PATH", str(Path(__file__).resolve().parent / "data
 progress_store = ProgressStore(db_path)
 
 sessions = {}
-csrf_tokens = set()
+csrf_tokens = {}
 SESSION_TTL = timedelta(minutes=int(os.getenv("SESSION_TTL_MINUTES", "30")))
 
 SENSITIVE_PATTERNS = [
-    re.compile(r"\b\d{4,8}\b"),
-    re.compile(r"\b(?:\d[ -]*){12,19}\b"),
-    re.compile(r"(?i)\b(?:otp|pin|password|passwd|password)\b[^,\n]*", re.I),
+    re.compile(r"(?<!\d)(?:\d[ -]?){3,}\d(?!\d)"),
 ]
+SENSITIVE_LABEL_PATTERN = re.compile(
+    r"(?i)(?P<label>\b(?:otp|pin|password|passwd|passcode|verification\s+code|"
+    r"security\s+code|one[- ]time\s+code|national\s+id|id\s+number|"
+    r"account\s+number|card\s+number|cvv|cvc|routing\s+number)\b)"
+    r"(?P<separator>\s*(?:(?:is|are)\s+|[:=]\s*)?)(?P<value>\S[^,\n]*)"
+)
 
 
 def mask_sensitive_input(text):
     masked = text
     for pattern in SENSITIVE_PATTERNS:
         masked = pattern.sub("[MASKED]", masked)
+    masked = SENSITIVE_LABEL_PATTERN.sub(
+        lambda match: f"{match.group('label')}{match.group('separator')}[MASKED]",
+        masked,
+    )
     return masked
 
 
@@ -66,6 +74,13 @@ def purge_expired_sessions():
             expired.append(session_id)
     for session_id in expired:
         sessions.pop(session_id, None)
+    expired_tokens = [
+        token
+        for token, issued_at in csrf_tokens.items()
+        if now - issued_at > SESSION_TTL
+    ]
+    for token in expired_tokens:
+        csrf_tokens.pop(token, None)
 
 
 def require_csrf():
@@ -125,10 +140,7 @@ def health():
 @app.get("/api/csrf")
 def csrf():
     token = secrets.token_urlsafe(32)
-    csrf_tokens.add(token)
-    if len(csrf_tokens) > 1000:
-        csrf_tokens.clear()
-        csrf_tokens.add(token)
+    csrf_tokens[token] = datetime.now(timezone.utc)
     return jsonify({"csrf_token": token})
 
 
@@ -246,7 +258,7 @@ def respond_session():
     session["score"] = score
     session["guidance"] = guidance
 
-    if (incomplete or next_state["terminal"]) and not session["progress_saved"]:
+    if next_state["terminal"] and not session["progress_saved"]:
         final_score = score["final_score"] if score else None
         progress_store.save(
             session_id,
@@ -345,7 +357,11 @@ def get_report(session_id):
     if not session:
         return jsonify({"error": "Unknown or expired session"}), 404
     uncertain_count = session["category_counts"].get("uncertain", 0)
-    incomplete = len(session["events"]) and uncertain_count / len(session["events"]) > 0.30
+    incomplete = (
+        session["terminal"]
+        and len(session["events"])
+        and uncertain_count / len(session["events"]) > 0.30
+    )
     score = session["score"]
     report = {
         "session_id": session["session_id"],

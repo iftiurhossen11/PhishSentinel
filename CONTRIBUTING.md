@@ -2,7 +2,7 @@
 
 ## Development setup
 
-Use Python 3.11+ and Node.js 20+.
+Use Python 3.11+ and Node.js 20.19+ or 22.12+.
 
 ```sh
 ./scripts/setup.sh
@@ -22,8 +22,8 @@ Run the complete test suite before submitting changes:
 
 ```sh
 python -m pytest backend/tests -q
-cd frontend && npm run build
-python -m pip_audit -r requirements.txt
+cd frontend && npm ci && npm run build
+python -m pip_audit -r requirements-dev.txt
 npm audit --audit-level=high
 ```
 
