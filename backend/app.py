@@ -146,8 +146,8 @@ def start_session():
     difficulty = str(body.get("difficulty", "")).strip()[:32]
     try:
         initial = engine.start(scenario_id, difficulty)
-    except ValueError as exc:
-        return jsonify({"error": str(exc)}), 400
+    except ValueError:
+        return jsonify({"error": "Invalid scenario or difficulty"}), 400
 
     session_id = str(uuid.uuid4())
     scenario = next(item for item in engine.scenarios if item["id"] == scenario_id)

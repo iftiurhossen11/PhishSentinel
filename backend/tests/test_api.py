@@ -8,7 +8,7 @@ os.environ["PHISH_DB_PATH"] = str(Path(TEST_TEMP_DIR.name) / "test.db")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app import app, mask_sensitive_input
+from app import app, engine, mask_sensitive_input
 
 
 def headers(client):
@@ -69,6 +69,22 @@ def test_input_validation_and_terminal_session_guard():
         headers=csrf,
     )
     assert non_json.status_code == 415
+
+
+def test_session_start_does_not_expose_exception_details(monkeypatch):
+    def fail_start(_scenario_id, _difficulty):
+        raise ValueError("internal stack detail")
+
+    monkeypatch.setattr(engine, "start", fail_start)
+    client = app.test_client()
+    response = client.post(
+        "/api/session/start",
+        json={"scenario_id": "bank", "difficulty": "Basic"},
+        headers=headers(client),
+    )
+
+    assert response.status_code == 400
+    assert response.get_json() == {"error": "Invalid scenario or difficulty"}
 
 
 def test_sensitive_input_is_masked_before_evaluation():
