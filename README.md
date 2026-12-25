@@ -66,6 +66,8 @@ Flask API
 
 Core classification and scoring remain fully deterministic and local. Optional Ollama integration may only paraphrase or explain existing decisions; it must never classify responses or control scores.
 
+The Docker backend intentionally runs one Gunicorn worker because active training sessions and CSRF tokens are held in process memory. Keep one worker unless that state is moved to shared storage.
+
 ## Tested on
 
 - Kali Linux

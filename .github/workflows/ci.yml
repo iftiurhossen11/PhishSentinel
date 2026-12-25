@@ -56,5 +56,21 @@ jobs:
           docker compose logs
           exit 1
       - run: curl --fail --silent --show-error http://127.0.0.1:5173/
+      - name: Verify training API through Gunicorn
+        run: |
+          csrf_token="$(curl --fail --silent --show-error http://127.0.0.1:5000/api/csrf | python -c 'import json,sys; print(json.load(sys.stdin)["csrf_token"])')"
+          session_id="$(curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -H "X-CSRF-Token: ${csrf_token}" \
+            --data '{"scenario_id":"bank","difficulty":"Basic"}' \
+            http://127.0.0.1:5000/api/session/start |
+            python -c 'import json,sys; print(json.load(sys.stdin)["session_id"])')"
+          curl --fail --silent --show-error \
+            -H "Content-Type: application/json" \
+            -H "X-CSRF-Token: ${csrf_token}" \
+            --data "{\"session_id\":\"${session_id}\",\"response\":\"I will verify using the official number\"}" \
+            http://127.0.0.1:5000/api/session/respond
+          curl --fail --silent --show-error \
+            "http://127.0.0.1:5000/api/session/${session_id}/report"
       - if: always()
         run: docker compose down -v

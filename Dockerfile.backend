@@ -10,4 +10,4 @@ USER phishsentinel
 EXPOSE 5000
 ENV FLASK_HOST=0.0.0.0
 ENV SESSION_TTL_MINUTES=30
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--threads", "4", "--timeout", "30", "backend.app:app"]
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "1", "--threads", "4", "--timeout", "30", "backend.app:app"]
