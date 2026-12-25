@@ -1,0 +1,13 @@
+FROM python:3.13-slim
+
+RUN addgroup --system phishsentinel && adduser --system --ingroup phishsentinel phishsentinel
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY backend ./backend
+RUN mkdir -p /app/backend/data && chown -R phishsentinel:phishsentinel /app
+USER phishsentinel
+EXPOSE 5000
+ENV FLASK_HOST=0.0.0.0
+ENV SESSION_TTL_MINUTES=30
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "--threads", "4", "--timeout", "30", "backend.app:app"]

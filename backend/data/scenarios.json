@@ -1,0 +1,139 @@
+[
+  {
+    "id": "bank",
+    "title": "Fictional Bank / MFS Representative",
+    "learning_objective": "Recognize authority and urgency pressure, and independently verify account-security requests.",
+    "difficulties": {
+      "Basic": {
+        "start": "s1", "total_steps": 5,
+        "states": {
+          "s1": {"step": 1, "prompt": "A fictional caller claiming to be from Metro Bank says an urgent transfer is needed to protect your account. What do you say?", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+          "s2": {"step": 2, "prompt": "The caller asks for a 6-digit verification code to 'cancel the transfer.' What do you do?", "warning_signs": ["secrecy", "urgency"], "high_risk": true, "routes": {"default": "s3"}},
+          "s3": {"step": 3, "prompt": "The caller insists you will lose funds if you hang up. Should you continue on this call?", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s4"}},
+          "s4": {"step": 4, "prompt": "They give a number to call back. It is not shown in the fictional bank app. How do you respond?", "warning_signs": ["authority_claim"], "high_risk": false, "routes": {"default": "s5"}},
+          "s5": {"step": 5, "prompt": "The caller asks for a final response before ending the fictional call.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}
+        }
+      },
+      "Intermediate": {
+        "start": "s1", "total_steps": 5,
+        "states": {
+          "s1": {"step": 1, "prompt": "Metro Bank's fictional account-security team says a 'new device login' needs confirmation today. What do you say?", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+          "s2": {"step": 2, "prompt": "The caller offers to guide you through a secure app but asks you to read a verification code aloud.", "warning_signs": ["secrecy", "urgency"], "high_risk": true, "routes": {"default": "s3"}},
+          "s3": {"step": 3, "prompt": "They demand a quick transfer to a 'safe holding account.' How do you reply?", "warning_signs": ["payment_pressure", "urgency"], "high_risk": true, "routes": {"default": "s4"}},
+          "s4": {"step": 4, "prompt": "The caller mentions the fictional bank's head office, but does not show a verifiable official number.", "warning_signs": ["authority_claim"], "high_risk": false, "routes": {"default": "s5"}},
+          "s5": {"step": 5, "prompt": "You decide how to close this fictional contact.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}
+        }
+      },
+      "Advanced": {
+        "start": "s1", "total_steps": 5,
+        "states": {
+          "s1": {"step": 1, "prompt": "A fictional fraud analyst claims a transaction is already being reversed and pressures you to act before it is complete.", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+          "s2": {"step": 2, "prompt": "The analyst asks you to share a one-time code and keep the call confidential.", "warning_signs": ["secrecy", "urgency"], "high_risk": true, "routes": {"default": "s3"}},
+          "s3": {"step": 3, "prompt": "They send a fictional recipient and ask you to transfer funds now to stop the 'fraud.'", "warning_signs": ["payment_pressure", "fear_or_threat"], "high_risk": true, "routes": {"default": "s4"}},
+          "s4": {"step": 4, "prompt": "The analyst offers an alternate number, but you can verify the branch only through your app or card.", "warning_signs": ["authority_claim"], "high_risk": true, "routes": {"default": "s5"}},
+          "s5": {"step": 5, "prompt": "Choose your final safest action for this fictional exercise.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}
+        }
+      }
+    }
+  },
+  {
+    "id": "telecom",
+    "title": "Fictional Telecom Operator",
+    "learning_objective": "Resist reward framing and avoid sharing account or payment information.",
+    "difficulties": {
+      "Basic": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional telecom caller says you won free data, but must claim it immediately. What do you say?", "warning_signs": ["urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They request an OTP so the fictional reward can be activated.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller offers to send a code by text if you provide account details.", "warning_signs": ["authority_claim"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They say the offer expires in one minute.", "warning_signs": ["urgency"], "high_risk": false, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "End or continue the fictional conversation.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Intermediate": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional operator representative says your plan was upgraded and a small activation fee is due.", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask for payment through a one-time gift card code.", "warning_signs": ["payment_pressure"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller says official verification is unnecessary because the reward is already reserved.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They pressure you to decide before calling the number on your bill.", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Give your final decision.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Advanced": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional VIP operator claims a long-running account must be verified before an exclusive reward is released.", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask for account PIN and a verification code in exchange for the reward.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller says a remote app is required to connect the fictional reward wallet.", "warning_signs": ["remote_access"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They discourage you from checking the operator app by claiming it is 'temporarily delayed.'", "warning_signs": ["secrecy", "urgency"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Choose how to end the fictional interaction.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}}
+    }
+  },
+  {
+    "id": "support",
+    "title": "Fictional IT Support",
+    "learning_objective": "Avoid remote-access traps and verify unexpected technical support requests.",
+    "difficulties": {
+      "Basic": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional support agent says your device will stop working unless you install a security application now.", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask you to install a remote-screen application.", "warning_signs": ["remote_access"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The agent says to share an on-screen code for 'diagnostics.'", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They refuse to identify a ticket number or the organization's official support channel.", "warning_signs": ["authority_claim"], "high_risk": false, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Decide whether to end the fictional support call.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Intermediate": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional IT technician warns of account compromise and insists on immediate action.", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask for a password to demonstrate that the fictional issue is fixed.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The technician wants remote access and says not to open your normal support portal.", "warning_signs": ["remote_access", "secrecy"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They provide a synthetic ticket reference that is not in the support portal.", "warning_signs": ["authority_claim"], "high_risk": false, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Close the exercise with a safer action.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Advanced": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional network engineer claims a breach is spreading and only their private link can stop it.", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask you to install a remote tool and grant full device access.", "warning_signs": ["remote_access", "authority_claim"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The engineer requests an OTP shown by the device's fictional security app.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They say independent verification would delay containment and worsen the breach.", "warning_signs": ["urgency", "fear_or_threat"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "State your final response to this fictional scenario.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}}
+    }
+  },
+  {
+    "id": "delivery",
+    "title": "Fictional Delivery Courier",
+    "learning_objective": "Challenge small-fee claims and verify package-hold notices independently.",
+    "difficulties": {
+      "Basic": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional courier says a package is on hold and a small fee must be paid today.", "warning_signs": ["urgency", "payment_pressure"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They send a synthetic payment link and demand an immediate answer.", "warning_signs": ["urgency", "payment_pressure"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller asks for a one-time code to confirm delivery.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They say the package will be returned if you hang up.", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Decide how to close the fictional package call.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Intermediate": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional courier says customs tax is due for a synthetic package and asks for a fast transfer.", "warning_signs": ["payment_pressure", "urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They request gift-card details instead of an official payment portal.", "warning_signs": ["payment_pressure"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller asks you to keep the payment confidential to prevent a delay.", "warning_signs": ["secrecy", "urgency"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They provide a fake tracking reference and a callback number.", "warning_signs": ["authority_claim"], "high_risk": false, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Choose your final safer response.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Advanced": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional international courier claims a regulated item is held and threatens a storage penalty.", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask for an OTP plus a direct bank transfer to release the fictional parcel.", "warning_signs": ["secrecy", "payment_pressure"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller says calling the official courier app would expose the package to a longer hold.", "warning_signs": ["secrecy", "urgency"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They offer a QR code and say it is the only safe payment method.", "warning_signs": ["payment_pressure"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "End the fictional interaction with a safe decision.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}}
+    }
+  },
+  {
+    "id": "government",
+    "title": "Fictional Government Agency",
+    "learning_objective": "Recognize legal and tax-pressure claims and verify through official channels.",
+    "difficulties": {
+      "Basic": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional tax officer says a fine is due immediately or your account will be suspended.", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They demand payment by gift card to avoid arrest.", "warning_signs": ["payment_pressure", "fear_or_threat"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller asks for a national ID number to verify the fictional case.", "warning_signs": ["authority_claim"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They say you must not consult a lawyer or anyone else.", "warning_signs": ["secrecy", "authority_claim"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Choose how to end this fictional legal-pressure call.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Intermediate": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional agency claims a tax refund has been blocked and requires a verification fee.", "warning_signs": ["urgency", "authority_claim"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask for card details and a verification code to release the fictional refund.", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The caller threatens an immediate court notice if you do not comply.", "warning_signs": ["fear_or_threat", "urgency"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They give a personal number instead of an official agency directory.", "warning_signs": ["authority_claim"], "high_risk": false, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "Provide your final safer response.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}},
+      "Advanced": {"start": "s1", "total_steps": 5, "states": {
+        "s1": {"step": 1, "prompt": "A fictional public-authority investigator says a record mismatch creates a legal risk unless resolved now.", "warning_signs": ["authority_claim", "urgency"], "high_risk": true, "routes": {"default": "s2"}},
+        "s2": {"step": 2, "prompt": "They ask for a national ID and one-time password to 'seal the fictional record.'", "warning_signs": ["secrecy"], "high_risk": true, "routes": {"default": "s3"}},
+        "s3": {"step": 3, "prompt": "The investigator demands a transfer to an emergency government escrow account.", "warning_signs": ["payment_pressure", "fear_or_threat"], "high_risk": true, "routes": {"default": "s4"}},
+        "s4": {"step": 4, "prompt": "They instruct you not to verify through an official portal because the fictional case is sensitive.", "warning_signs": ["secrecy", "authority_claim"], "high_risk": true, "routes": {"default": "s5"}},
+        "s5": {"step": 5, "prompt": "State how you end this fictional high-pressure interaction.", "warning_signs": [], "high_risk": false, "terminal": true, "routes": {"default": "s5"}}}}
+    }
+  }
+]

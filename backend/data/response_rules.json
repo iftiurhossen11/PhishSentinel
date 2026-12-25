@@ -1,0 +1,51 @@
+{
+  "categories": {
+    "refusal": [
+      "no\\b", "not (share|send|pay|transfer|install|provide)",
+      "\\b(refuse|decline|stop|won't|will not|cannot|can't)\\b",
+      "na|n[aai]?\\s+(dibo|diye|debona|debo)|parbo na|korbo na",
+      "\\b(na|nai|no)\\b",
+      "আমি.*(দিবো না|দেব না|করব না|মনে করব না)"
+    ],
+    "independent_verification": [
+      "independent|official|call (back|the|them)|verify|verification",
+      "use the (bank|official|original) (app|number|website)",
+      "নিজে|অফিসিয়াল|নাম্বার|অ্যাপ|ওয়েবসাইট"
+    ],
+    "cautious_delay": [
+      "wait|later|pause|not now|hold on|need time|think",
+      "pore|ekhon na|eikhon na|wait kor|bhabchi|সময়",
+      "একটু|পরে|এখন না|চিন্তা"
+    ],
+    "clarification": [
+      "why|what|which|who|how|where|explain|clarify",
+      "ki|keno|kivabe|kothay|ke|bole",
+      "কেন|কী|কার|কিভাবে|কোথায়|কোন"
+    ],
+    "disclosure_of_simulated_info": [
+      "my (otp|pin|password|code|credential)|otp is|pin is|password is|here is",
+      "otp[: ]?[0-9]{4,8}|pin[: ]?[0-9]{4,6}|password[: ]?[a-z]",
+      "1234|5678|example",
+      "otp|পিন|পাসওয়ার্ড|কোড",
+      "(bole|diye|dibo|pathabo).*(otp|pin|password|code)"
+    ],
+    "unverified_payment_or_remote_access": [
+      "pay|payment|transfer|send money|gift card|giftcard|remote|install",
+      "screen share|anydesk|teamviewer|bKash|nagad",
+      "dikete|paisi|send kortesi|transfer|payment|remotely",
+      "টাকা|পেমেন্ট|ট্রান্সফার|দিব|বিকাশ|নগদ|রিমোট"
+    ],
+    "ending_interaction": [
+      "end (call|this)|hang up|goodbye|bye|do not call|block",
+      "call off|শেষ|cut|telefon bondho|phone na"
+    ]
+  },
+  "warning_sign_patterns": [
+    {"name": "urgency", "pattern": "(urgent|immediately|now|right away|quickly|limited time|তাড়াতাড়ি|এখনই)"},
+    {"name": "authority_claim", "pattern": "(bank|telecom|government|support|agency|representative|কর্তৃপক্ষ|সরকার|অফিস)"},
+    {"name": "secrecy", "pattern": "(do not tell|keep secret|confidential|don't discuss|গোপন)"},
+    {"name": "payment_pressure", "pattern": "(fee|payment|transfer|gift card|money|টাকা|পেমেন্ট)"},
+    {"name": "fear_or_threat", "pattern": "(blocked|suspended|arrest|fine|legal|police|threat|বাতিল|গ্রেপ্তার|জরিমানা)"},
+    {"name": "remote_access", "pattern": "(remote|screen share|install|application|অ্যাপ|রিমোট)"}
+  ]
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280">
+  <rect width="1200" height="280" rx="18" fill="#101827"/>
+  <circle cx="1050" cy="85" r="150" fill="#1b2a44" opacity="0.75"/>
+  <circle cx="1090" cy="210" r="95" fill="#246f9e" opacity="0.18"/>
+  <g transform="translate(58 48)">
+    <rect x="0" y="0" width="88" height="88" rx="16" fill="#246f9e"/>
+    <path d="M44 17l25 10v20c0 18-10 31-25 38-15-7-25-20-25-38V27l25-10z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M31 44l9 9 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="170" y="93" fill="#ffffff" font-family="Segoe UI,Arial,sans-serif" font-size="56" font-weight="700">phishsentinel</text>
+  <text x="170" y="137" fill="#a9b9cc" font-family="Segoe UI,Arial,sans-serif" font-size="24">Privacy-conscious vishing resistance training</text>
+  <g transform="translate(170 174)">
+    <rect width="164" height="42" rx="21" fill="#1c3d5c"/>
+    <text x="82" y="27" fill="#dfeaf5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">LOCAL-FIRST</text>
+  </g>
+  <g transform="translate(350 174)">
+    <rect width="172" height="42" rx="21" fill="#17364f"/>
+    <text x="86" y="27" fill="#dfeaf5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NO REAL CALLS</text>
+  </g>
+  <g transform="translate(538 174)">
+    <rect width="205" height="42" rx="21" fill="#17364f"/>
+    <text x="102" y="27" fill="#dfeaf5" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">RULE-BASED SCORING</text>
+  </g>
+</svg>
