@@ -104,6 +104,7 @@ function App() {
       const d = await r.json();
       setSession(d.session_id);
       setState(d.state);
+      setResponse("");
       setMessages([{ role: "caller", text: d.state.prompt, warning_signs: d.state.warning_signs }]);
     } catch (e) {
       setError(e.message);
@@ -117,8 +118,6 @@ function App() {
     setIsSending(true);
     try {
       const text = response.trim();
-      setMessages((old) => [...old, { role: "learner", text }]);
-      setResponse("");
       const r = await api("/api/session/respond", {
         method: "POST",
         headers: { "X-CSRF-Token": csrf },
@@ -130,10 +129,15 @@ function App() {
       setScore(d.score);
       setGuidance(d.guidance);
       setState(d.state);
-      if (!d.terminal) {
-        setMessages((old) => [...old, { role: "caller", text: d.state.prompt, warning_signs: d.state.warning_signs }]);
-      } else {
-        setMessages((old) => [...old, { role: "system", text: "Exercise complete. Your report is ready." }]);
+      setResponse("");
+      setMessages((old) => [
+        ...old,
+        { role: "learner", text },
+        d.terminal
+          ? { role: "system", text: "Exercise complete. Your report is ready." }
+          : { role: "caller", text: d.state.prompt, warning_signs: d.state.warning_signs },
+      ]);
+      if (d.terminal) {
         loadReport();
         loadProgress();
       }
@@ -168,6 +172,7 @@ function App() {
       setSession(null);
       setState(null);
       setMessages([]);
+      setResponse("");
       setActiveView("dashboard");
     } catch (e) {
       setError(e.message);
@@ -227,7 +232,7 @@ function App() {
             <span className="eyebrow">LOCAL TRAINING ENVIRONMENT</span>
             <h1>{activeView === "dashboard" ? "Training overview" : activeView === "training" ? "Safety exercise" : "Practice progress"}</h1>
           </div>
-          <button className="button ghost" onClick={resetHistory}><Icon name="reset" /> Reset history</button>
+          <button className="button ghost" onClick={resetHistory} disabled={!csrf}><Icon name="reset" /> Reset history</button>
         </header>
 
         <main>
@@ -242,7 +247,7 @@ function App() {
               </section>
 
               <section className="metric-grid">
-                <Metric label="Completed sessions" value={summary?.total_sessions ?? 0} />
+                <Metric label="All sessions" value={summary?.total_sessions ?? 0} />
                 <Metric label="Scored sessions" value={summary?.scored_sessions ?? 0} />
                 <Metric label="Average score" value={summary?.average_score ?? "—"} suffix={summary?.average_score != null ? "/100" : ""} />
                 <Metric label="Best resistance" value={summary?.best_score ?? "—"} suffix={summary?.best_score != null ? "/100" : ""} />
@@ -265,7 +270,7 @@ function App() {
                       <div className="tag-row">
                         {scenario.warning_sign_categories.slice(0, 3).map((tag) => <span key={tag}>{tag.replaceAll("_", " ")}</span>)}
                       </div>
-                      <button onClick={() => { setScenarioId(scenario.id); startSession(scenario.id, difficulty); }}>Start scenario <span>→</span></button>
+                      <button disabled={!csrf} onClick={() => { setScenarioId(scenario.id); startSession(scenario.id, difficulty); }}>Start scenario <span>→</span></button>
                     </article>
                   );
                 })}
@@ -297,7 +302,7 @@ function App() {
                       </div>
                     </label>
                     {selectedScenario && <div className="objective"><strong>Learning objective</strong><p>{selectedScenario.learning_objective}</p></div>}
-                    <button className="button primary" disabled={!scenarioId} onClick={() => startSession()}>Begin exercise</button>
+                    <button className="button primary" disabled={!scenarioId || !csrf} onClick={() => startSession()}>Begin exercise</button>
                   </div>
                 ) : (
                   <div className="chat-card">
@@ -306,7 +311,7 @@ function App() {
                       <span className="step-label">Step {state.step} of {state.total_steps}</span>
                     </div>
                     <div className="progress-track"><span style={{ width: `${(state.step / state.total_steps) * 100}%` }} /></div>
-                    <div className="chat-stream">
+                    <div className="chat-stream" role="log" aria-live="polite" aria-relevant="additions text">
                       {messages.map((message, index) => (
                         <div key={index} className={`message-row ${message.role}`}>
                           {message.role === "caller" && <span className="message-avatar">PS</span>}
@@ -323,7 +328,7 @@ function App() {
                     </div>
                     {!state.terminal && (
                       <form className="response-form" onSubmit={sendResponse}>
-                        <textarea value={response} onChange={(e) => setResponse(e.target.value)} maxLength={500} placeholder="Respond safely..." aria-label="Your response" />
+                        <textarea value={response} onChange={(e) => setResponse(e.target.value)} maxLength={500} disabled={isSending} placeholder="Respond safely..." aria-label="Your response" />
                         <div className="response-footer">
                           <span>{response.length}/500</span>
                           <button className="button primary" type="submit" disabled={!response.trim() || isSending}>{isSending ? "Evaluating..." : "Send response"} <span>→</span></button>
@@ -352,6 +357,12 @@ function App() {
                         ))}
                       </div>
                     )}
+                  </div>
+                ) : state?.terminal && report ? (
+                  <div className="insight-card">
+                    <span className="eyebrow">INCOMPLETE SESSION</span>
+                    <h3>Not scored</h3>
+                    <p>{report.incomplete_reason || "This session did not receive a score."}</p>
                   </div>
                 ) : (
                   <div className="insight-card">

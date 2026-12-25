@@ -68,7 +68,7 @@ Core classification and scoring remain fully deterministic and local. Optional O
 
 The Docker backend intentionally runs one Gunicorn worker because active training sessions and CSRF tokens are held in process memory. Keep one worker unless that state is moved to shared storage.
 
-## Tested on
+## Target platforms
 
 - Kali Linux
 - Ubuntu
@@ -82,7 +82,7 @@ The Docker backend intentionally runs one Gunicorn worker because active trainin
 
 - Python 3.11+
 - Python 3.13 recommended for Docker
-- Node.js 20+
+- Node.js 20.19+ or 22.12+
 - npm
 - Docker optional
 
@@ -144,7 +144,7 @@ Install and run:
 
 ```sh
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 python backend/app.py
 ```
 
@@ -152,9 +152,13 @@ In another terminal:
 
 ```sh
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
+
+The frontend build requires Node.js 20.19+ or 22.12+. If your operating
+system package repository provides an older Node.js release, upgrade Node.js
+before running the setup script.
 
 ## Docker installation
 
@@ -236,7 +240,7 @@ The tests cover dialogue transitions, scenario completeness, multilingual classi
 
 ```sh
 python -m bandit -r backend -ll
-python -m pip_audit -r requirements.txt
+python -m pip_audit -r requirements-dev.txt
 cd frontend
 npm audit --audit-level=high
 ```

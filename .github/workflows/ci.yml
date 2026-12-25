@@ -17,10 +17,13 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
       - run: python -m pip install --upgrade pip
-      - run: python -m pip install -r requirements.txt
+      - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest backend/tests -q
-      - run: python -m pip_audit -r requirements.txt
+      - run: python -m pip_audit -r requirements-dev.txt
       - run: python -m bandit -r backend -ll
 
   frontend:
@@ -29,7 +32,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
@@ -56,6 +59,18 @@ jobs:
           docker compose logs
           exit 1
       - run: curl --fail --silent --show-error http://127.0.0.1:5173/
+      - name: Verify frontend security headers
+        run: |
+          headers="$(curl --fail --silent --show-error --head http://127.0.0.1:5173/)"
+          for name in Content-Security-Policy X-Content-Type-Options X-Frame-Options Referrer-Policy Permissions-Policy; do
+            printf '%s\n' "$headers" | grep --ignore-case --quiet "^${name}:"
+          done
+          asset_path="$(curl --fail --silent --show-error http://127.0.0.1:5173/ | sed -n 's/.*src="\([^"]*\.js\)".*/\1/p')"
+          test -n "$asset_path"
+          asset_headers="$(curl --fail --silent --show-error --head "http://127.0.0.1:5173${asset_path}")"
+          for name in Content-Security-Policy X-Content-Type-Options X-Frame-Options Referrer-Policy Permissions-Policy; do
+            printf '%s\n' "$asset_headers" | grep --ignore-case --quiet "^${name}:"
+          done
       - name: Verify training API through Gunicorn
         run: |
           csrf_token="$(curl --fail --silent --show-error http://127.0.0.1:5000/api/csrf | python -c 'import json,sys; print(json.load(sys.stdin)["csrf_token"])')"
@@ -65,12 +80,23 @@ jobs:
             --data '{"scenario_id":"bank","difficulty":"Basic"}' \
             http://127.0.0.1:5000/api/session/start |
             python -c 'import json,sys; print(json.load(sys.stdin)["session_id"])')"
-          curl --fail --silent --show-error \
+          payload="{\"session_id\":\"${session_id}\",\"response\":\"I will verify using the official number\"}"
+          for step in 1 2 3 4; do
+            result="$(curl --fail --silent --show-error \
+              -H "Content-Type: application/json" \
+              -H "X-CSRF-Token: ${csrf_token}" \
+              --data "${payload}" \
+              http://127.0.0.1:5000/api/session/respond)"
+            printf '%s' "$result" | python -c 'import json,sys; assert not json.load(sys.stdin)["terminal"]'
+          done
+          result="$(curl --fail --silent --show-error \
             -H "Content-Type: application/json" \
             -H "X-CSRF-Token: ${csrf_token}" \
-            --data "{\"session_id\":\"${session_id}\",\"response\":\"I will verify using the official number\"}" \
-            http://127.0.0.1:5000/api/session/respond
+            --data "${payload}" \
+            http://127.0.0.1:5000/api/session/respond)"
+          printf '%s' "$result" | python -c 'import json,sys; data=json.load(sys.stdin); assert data["terminal"] and data["state"]["step"] == 5'
           curl --fail --silent --show-error \
-            "http://127.0.0.1:5000/api/session/${session_id}/report"
+            "http://127.0.0.1:5000/api/session/${session_id}/report" |
+            python -c 'import json,sys; assert json.load(sys.stdin)["score"]["final_score"] is not None'
       - if: always()
         run: docker compose down -v
